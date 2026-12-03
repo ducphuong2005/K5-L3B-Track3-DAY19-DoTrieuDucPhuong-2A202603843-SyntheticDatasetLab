@@ -1,36 +1,35 @@
-# LAB 19 · Dataset từ environment của bạn
+# Lab 19 · Xếp lịch học cá nhân
 
-**Dựng một environment nhỏ có verifier, rồi dùng nó để sinh và lọc một dataset của riêng bạn.**
+Mình làm một bài xếp lịch nhỏ. Đề cho danh sách môn, các ca có thể chọn và thứ tự học nếu có. Đầu ra là một lịch JSON, trong đó mỗi môn được gán một ca. [Ba task mẫu](schedule_tasks.json)
 
-Đề tài, công cụ, model, ngôn ngữ, cách làm: bạn chọn. Không có starter pack, không có bước bắt buộc.
-Nhóm 1–3 người · 105 phút trong buổi · nộp 12:45–13:00.
+## Cách chạy
 
-![Task, environment, model, verifier, dataset; thử lừa verifier trước](assets/lab19-loop.svg)
+Dùng Python 3.11 trở lên và chạy từ thư mục gốc của repo.
 
-## Hai phần
+```sh
+python3 schedule.py prompt schedule-01
+python3 generate_dataset.py score dataset
+python3 -m unittest -v
+```
 
-1. **Environment.** Một chỗ để model làm việc, và code biết thế nào là đúng.
-   Tự hỏi: code chấm được không? Model có lúc đúng lúc sai không? Lừa được verifier không?
-2. **Dataset.** Cho model chạy trong đó nhiều lần, giữ những gì verifier chấp nhận.
+Lệnh thứ hai chấm lại dữ liệu đã lưu. Để sinh lại lô lấy mẫu với cùng seed, chạy lệnh dưới đây.
 
-![Nhiều lượt chạy qua verifier; giữ một phần, phần bị loại có lý do](assets/lab19-funnel.svg)
+```sh
+python3 generate_dataset.py sample --output dataset-new --attempts 4 --seed 19
+```
 
-### Vì sao chọn độ khó ở giữa
+## Cách chấm
 
-Task mà model luôn đúng hoặc luôn sai cho cùng một kết quả ở mọi lượt, nên verifier không phân biệt được gì.
-Hình dưới tính tỉ lệ task có cả PASS lẫn FAIL theo pass rate *p* và số lượt *k*: `1 − pᵏ − (1 − p)ᵏ`.
+Verifier kiểm JSON đúng định dạng, mỗi môn xuất hiện đúng một lần, ca được phép, không trùng giờ và đúng thứ tự học trước. Nếu lịch sai, code trả `FAIL` kèm lý do. [Code verifier](schedule.py)
 
-![Tỉ lệ task có cả PASS lẫn FAIL theo pass rate và số lượt](assets/lab19-passrate.svg)
+Mình thử một lịch có đủ bốn môn, mỗi ca đều hợp lệ và không trùng. Lịch xếp TOAN ở T3 sau TIN ở T2, sai yêu cầu TOAN trước TIN. Verifier trả `FAIL` đúng lý do. Mình cũng thử JSON có khóa `TOAN` lặp và verifier đã loại mẫu đó. [Kết quả và lệnh kiểm tra](2A202603843_DoTrieuDucPhuong.md#thử-ca-biên-của-verifier)
 
-## Nộp ba thứ, kể cả những gì không chạy
+## Kết quả và giới hạn
 
-![Ba thứ cần nộp: code, dataset, README](assets/lab19-deliverables.svg)
+Lô chính lấy mẫu ca với seed 19 và ưu tiên ca còn trống. Mình chạy **12 lượt trên 3 task**. Có **6 lượt PASS** và **6 lượt FAIL**. Sau khi bỏ **2 lịch trùng**, còn **4 mẫu giữ** và **8 mẫu loại**. [Log gốc](dataset/attempts.jsonl) · [Mẫu giữ](dataset/accepted.jsonl) · [Mẫu loại](dataset/rejected.jsonl) · [Số liệu](dataset/summary.json)
 
-Miễn phí, máy chấm được, đo trung thực. Không cộng điểm cho dataset lớn. Cách chấm: [RUBRIC.md](RUBRIC.md).
+Dataset mới có ba đề giả lập. Mình thử thêm Qwen2.5-Coder 3B qua GPT4All 2.7.0 trên CPU, temperature 0,7. Lưu được một lượt đầy đủ. Model chọn ca không được phép cho môn ANH nên bị `FAIL`. Mình dừng lô Qwen vì chạy chậm trên CPU. [Log Qwen](dataset/qwen-pilot/attempts.jsonl)
 
-## Guide tương tác
+Mình có dùng Codex để hỗ trợ viết code, kiểm thử và soạn README.
 
-Mở [`guide/index.html`](guide/index.html) trong trình duyệt (chạy offline): định hướng hai phần, vài trang
-"hiểu thêm" có tương tác, công cụ, cách nộp, **24 tài liệu đọc thêm** và hỏi đáp.
-
-[![Guide tương tác LAB 19](assets/guide-preview.png)](guide/index.html)
+[Phần việc cá nhân](2A202603843_DoTrieuDucPhuong.md) · [Đề bài gốc](LAB_BRIEF.md) · [Rubric](RUBRIC.md)

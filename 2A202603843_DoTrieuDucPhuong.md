@@ -14,13 +14,17 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ### Phần việc phụ trách
 
-Thực hiện cá nhân cả hai phần. Phần 1 gồm thiết kế task, dựng environment, viết verifier và thử ca biên. Phần 2 gồm chạy model, chấm và lọc kết quả, xuất dataset và viết README.
+Mình làm bài cá nhân. Mình phụ trách thiết kế đề xếp lịch, viết môi trường và verifier, thử ca biên, sinh và lọc dữ liệu, rồi viết [README bài làm](README.md).
 
 ### Đóng góp cụ thể
 
 Đã dựng environment xếp lịch một lượt và verifier trong [schedule.py](schedule.py). Bộ [schedule_tasks.json](schedule_tasks.json) có ba task từ ba đến năm môn, mỗi task có một lời giải tham chiếu. Prompt chỉ đưa đề và quy tắc cho model.
 
 Verifier yêu cầu JSON có một đối tượng `assignments` ánh xạ mỗi mã môn đến một ca. Code kiểm đủ môn, ca hợp lệ, không trùng ca và các cặp môn phải xếp trước–sau. Mọi lịch thỏa ràng buộc đều được chấp nhận.
+
+Mình sinh 12 lượt bằng cách lấy mẫu ca. Verifier cho 6 lượt `PASS`. Sau khi loại 2 lịch trùng, mình giữ 4 mẫu. Hướng dẫn tính lại số liệu nằm ở mục [Sinh, chấm và lọc dataset](#sinh-chấm-và-lọc-dataset).
+
+Mình có dùng Codex để hỗ trợ viết code, kiểm thử và soạn tài liệu.
 
 ### Thử ca biên của verifier
 
