@@ -1,4 +1,3 @@
-# Team
 
 LAB 19 · Dataset từ environment của bạn. Nhóm 1–3 người · 105 phút trong buổi · nộp 12:45–13:00.
 
