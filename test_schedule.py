@@ -51,7 +51,8 @@ class ScheduleTests(unittest.TestCase):
 
     def test_prompt_only_exposes_task_data(self):
         prompt = make_prompt(self.first_task)
-        self.assertEqual(json.loads(prompt[prompt.index("{"):]), self.first_task)
+        expected = {key: value for key, value in self.first_task.items() if key != "task_id"}
+        self.assertEqual(json.loads(prompt[prompt.index("{"):]), expected)
 
     def test_cli_emits_json_and_distinct_exit_codes(self):
         script = Path(__file__).with_name("schedule.py")

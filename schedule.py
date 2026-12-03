@@ -8,15 +8,10 @@ import sys
 
 
 TASKS_PATH = Path(__file__).with_name("schedule_tasks.json")
-PROMPT_RULES = """Xếp lịch học theo dữ liệu bên dưới.
-- slots liệt kê các ca theo thứ tự từ sớm đến muộn.
-- courses cho biết các ca được phép của từng môn. Xếp mỗi môn đúng một lần.
-- Mỗi ca chỉ được xếp tối đa một môn.
-- Với mỗi cặp [A, B] trong before, ca của môn A phải sớm hơn ca của môn B.
-- Chỉ trả về một đối tượng JSON có khóa assignments. Giá trị của assignments
-  là một đối tượng ánh xạ mã môn đến mã ca. Dùng chuỗi cho mã ca và mỗi mã môn
-  chỉ làm khóa một lần. Không thêm lời giải thích hay hàng rào Markdown.
-"""
+PROMPT_RULES = """Xếp đúng một ca cho mỗi môn. Chọn ca trong courses, không trùng ca.
+slots theo thứ tự từ sớm đến muộn. Mỗi [A, B] trong before buộc A sớm hơn B.
+Chỉ trả JSON một dòng có khóa assignments ánh xạ mã môn đến mã ca (chuỗi).
+Không lặp mã môn, không thêm khóa, giải thích hay Markdown."""
 
 
 @dataclass(frozen=True)
@@ -32,7 +27,8 @@ def load_cases() -> dict:
 
 
 def make_prompt(task: dict) -> str:
-    return f"{PROMPT_RULES}\n{json.dumps(task, ensure_ascii=False, indent=2)}"
+    problem = {key: value for key, value in task.items() if key != "task_id"}
+    return f"{PROMPT_RULES}\n\n{json.dumps(problem, ensure_ascii=False, separators=(',', ':'))}"
 
 
 def _unique_object(pairs: list[tuple[str, object]]) -> dict:

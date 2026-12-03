@@ -1,0 +1,127 @@
+{
+  "model": "Qwen2.5-Coder-3B-Instruct",
+  "weights_sha256": "4a188102020e9c9530b687fd6400f775c45e90a0d7baafe65bd0a36963fbb7ba",
+  "backend": "gpt4all",
+  "backend_version": "2.7.0",
+  "device": "cpu",
+  "threads": 6,
+  "context_size": 2048,
+  "sampling": {
+    "max_tokens": 72,
+    "top_k": 40,
+    "top_p": 0.9,
+    "repeat_penalty": 1.0,
+    "n_batch": 128,
+    "temp": 0.7
+  },
+  "chat_template": "<|im_start|>user\n{0}<|im_end|>\n<|im_start|>assistant\n{1}",
+  "attempts_per_task": 2,
+  "started_at_utc": "2026-12-03T09:40:20+00:00",
+  "tasks": {
+    "schedule-01": {
+      "task_id": "schedule-01",
+      "slots": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "courses": {
+        "TOAN": [
+          "T1",
+          "T2"
+        ],
+        "LY": [
+          "T2",
+          "T3"
+        ],
+        "ANH": [
+          "T1",
+          "T3"
+        ]
+      },
+      "before": []
+    },
+    "schedule-02": {
+      "task_id": "schedule-02",
+      "slots": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "courses": {
+        "TOAN": [
+          "T1",
+          "T3"
+        ],
+        "TIN": [
+          "T2",
+          "T4"
+        ],
+        "ANH": [
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "LY": [
+          "T1",
+          "T5"
+        ]
+      },
+      "before": [
+        [
+          "TOAN",
+          "TIN"
+        ]
+      ]
+    },
+    "schedule-03": {
+      "task_id": "schedule-03",
+      "slots": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "courses": {
+        "TOAN": [
+          "T1",
+          "T2"
+        ],
+        "TIN": [
+          "T2",
+          "T3"
+        ],
+        "THUCHANH": [
+          "T3",
+          "T5"
+        ],
+        "ANH": [
+          "T1",
+          "T4"
+        ],
+        "LY": [
+          "T3",
+          "T4"
+        ]
+      },
+      "before": [
+        [
+          "TOAN",
+          "TIN"
+        ],
+        [
+          "TIN",
+          "THUCHANH"
+        ]
+      ]
+    }
+  },
+  "prompts": {
+    "schedule-01": "Xếp đúng một ca cho mỗi môn. Chọn ca trong courses, không trùng ca.\nslots theo thứ tự từ sớm đến muộn. Mỗi [A, B] trong before buộc A sớm hơn B.\nChỉ trả JSON một dòng có khóa assignments ánh xạ mã môn đến mã ca (chuỗi).\nKhông lặp mã môn, không thêm khóa, giải thích hay Markdown.\n\n{\"slots\":[\"T1\",\"T2\",\"T3\"],\"courses\":{\"TOAN\":[\"T1\",\"T2\"],\"LY\":[\"T2\",\"T3\"],\"ANH\":[\"T1\",\"T3\"]},\"before\":[]}",
+    "schedule-02": "Xếp đúng một ca cho mỗi môn. Chọn ca trong courses, không trùng ca.\nslots theo thứ tự từ sớm đến muộn. Mỗi [A, B] trong before buộc A sớm hơn B.\nChỉ trả JSON một dòng có khóa assignments ánh xạ mã môn đến mã ca (chuỗi).\nKhông lặp mã môn, không thêm khóa, giải thích hay Markdown.\n\n{\"slots\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"],\"courses\":{\"TOAN\":[\"T1\",\"T3\"],\"TIN\":[\"T2\",\"T4\"],\"ANH\":[\"T2\",\"T3\",\"T4\"],\"LY\":[\"T1\",\"T5\"]},\"before\":[[\"TOAN\",\"TIN\"]]}",
+    "schedule-03": "Xếp đúng một ca cho mỗi môn. Chọn ca trong courses, không trùng ca.\nslots theo thứ tự từ sớm đến muộn. Mỗi [A, B] trong before buộc A sớm hơn B.\nChỉ trả JSON một dòng có khóa assignments ánh xạ mã môn đến mã ca (chuỗi).\nKhông lặp mã môn, không thêm khóa, giải thích hay Markdown.\n\n{\"slots\":[\"T1\",\"T2\",\"T3\",\"T4\",\"T5\"],\"courses\":{\"TOAN\":[\"T1\",\"T2\"],\"TIN\":[\"T2\",\"T3\"],\"THUCHANH\":[\"T3\",\"T5\"],\"ANH\":[\"T1\",\"T4\"],\"LY\":[\"T3\",\"T4\"]},\"before\":[[\"TOAN\",\"TIN\"],[\"TIN\",\"THUCHANH\"]]}"
+  }
+}

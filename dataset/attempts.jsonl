@@ -1,0 +1,12 @@
+{"task_id": "schedule-01", "attempt": 1, "raw_output": "{\"assignments\": {\"TOAN\": \"T2\", \"LY\": \"T3\", \"ANH\": \"T1\"}}"}
+{"task_id": "schedule-02", "attempt": 1, "raw_output": "{\"assignments\": {\"TOAN\": \"T3\", \"TIN\": \"T2\", \"ANH\": \"T4\", \"LY\": \"T1\"}}"}
+{"task_id": "schedule-03", "attempt": 1, "raw_output": "{\"assignments\": {\"TOAN\": \"T1\", \"TIN\": \"T2\", \"THUCHANH\": \"T3\", \"ANH\": \"T4\", \"LY\": \"T3\"}}"}
+{"task_id": "schedule-01", "attempt": 2, "raw_output": "{\"assignments\": {\"TOAN\": \"T1\", \"LY\": \"T2\", \"ANH\": \"T3\"}}"}
+{"task_id": "schedule-02", "attempt": 2, "raw_output": "{\"assignments\": {\"TOAN\": \"T3\", \"TIN\": \"T2\", \"ANH\": \"T2\", \"LY\": \"T1\"}}"}
+{"task_id": "schedule-03", "attempt": 2, "raw_output": "{\"assignments\": {\"TOAN\": \"T2\", \"TIN\": \"T3\", \"THUCHANH\": \"T5\", \"ANH\": \"T4\", \"LY\": \"T3\"}}"}
+{"task_id": "schedule-01", "attempt": 3, "raw_output": "{\"assignments\": {\"TOAN\": \"T1\", \"LY\": \"T3\", \"ANH\": \"T3\"}}"}
+{"task_id": "schedule-02", "attempt": 3, "raw_output": "{\"assignments\": {\"TOAN\": \"T1\", \"TIN\": \"T4\", \"ANH\": \"T2\", \"LY\": \"T5\"}}"}
+{"task_id": "schedule-03", "attempt": 3, "raw_output": "{\"assignments\": {\"TOAN\": \"T2\", \"TIN\": \"T3\", \"THUCHANH\": \"T5\", \"ANH\": \"T1\", \"LY\": \"T4\"}}"}
+{"task_id": "schedule-01", "attempt": 4, "raw_output": "{\"assignments\": {\"TOAN\": \"T2\", \"LY\": \"T3\", \"ANH\": \"T1\"}}"}
+{"task_id": "schedule-02", "attempt": 4, "raw_output": "{\"assignments\": {\"TOAN\": \"T1\", \"TIN\": \"T4\", \"ANH\": \"T2\", \"LY\": \"T5\"}}"}
+{"task_id": "schedule-03", "attempt": 4, "raw_output": "{\"assignments\": {\"TOAN\": \"T1\", \"TIN\": \"T2\", \"THUCHANH\": \"T3\", \"ANH\": \"T1\", \"LY\": \"T4\"}}"}

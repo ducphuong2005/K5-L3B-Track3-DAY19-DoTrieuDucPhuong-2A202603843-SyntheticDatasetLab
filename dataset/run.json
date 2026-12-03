@@ -1,0 +1,112 @@
+{
+  "model": "weighted-slot-sampler",
+  "backend": "python.random",
+  "python_version": "3.13.5",
+  "seed": 19,
+  "weight_if_unused": 3,
+  "weight_if_used": 1,
+  "attempts_per_task": 4,
+  "started_at_utc": "2026-12-03T09:55:38+00:00",
+  "tasks": {
+    "schedule-01": {
+      "task_id": "schedule-01",
+      "slots": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "courses": {
+        "TOAN": [
+          "T1",
+          "T2"
+        ],
+        "LY": [
+          "T2",
+          "T3"
+        ],
+        "ANH": [
+          "T1",
+          "T3"
+        ]
+      },
+      "before": []
+    },
+    "schedule-02": {
+      "task_id": "schedule-02",
+      "slots": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "courses": {
+        "TOAN": [
+          "T1",
+          "T3"
+        ],
+        "TIN": [
+          "T2",
+          "T4"
+        ],
+        "ANH": [
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "LY": [
+          "T1",
+          "T5"
+        ]
+      },
+      "before": [
+        [
+          "TOAN",
+          "TIN"
+        ]
+      ]
+    },
+    "schedule-03": {
+      "task_id": "schedule-03",
+      "slots": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "courses": {
+        "TOAN": [
+          "T1",
+          "T2"
+        ],
+        "TIN": [
+          "T2",
+          "T3"
+        ],
+        "THUCHANH": [
+          "T3",
+          "T5"
+        ],
+        "ANH": [
+          "T1",
+          "T4"
+        ],
+        "LY": [
+          "T3",
+          "T4"
+        ]
+      },
+      "before": [
+        [
+          "TOAN",
+          "TIN"
+        ],
+        [
+          "TIN",
+          "THUCHANH"
+        ]
+      ]
+    }
+  }
+}

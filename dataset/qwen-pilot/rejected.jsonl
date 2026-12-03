@@ -1,0 +1,1 @@
+{"task_id": "schedule-01", "attempt": 1, "raw_output": "{\"assignments\":{\"TOAN\":\"T1\",\"LY\":\"T3\",\"ANH\":\"T2\"}}", "task": {"task_id": "schedule-01", "slots": ["T1", "T2", "T3"], "courses": {"TOAN": ["T1", "T2"], "LY": ["T2", "T3"], "ANH": ["T1", "T3"]}, "before": []}, "status": "FAIL", "reason": "Ca của môn ANH phải thuộc ['T1', 'T3'].", "disposition": "verifier_fail"}

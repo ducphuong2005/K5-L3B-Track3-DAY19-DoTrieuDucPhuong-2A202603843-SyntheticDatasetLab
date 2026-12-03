@@ -1,0 +1,34 @@
+{
+  "model": "Qwen2.5-Coder-3B-Instruct",
+  "task_count": 3,
+  "planned_attempts": 6,
+  "generated": 1,
+  "passed": 0,
+  "failed": 1,
+  "duplicates": 0,
+  "kept": 0,
+  "rejected": 1,
+  "per_task": {
+    "schedule-01": {
+      "generated": 1,
+      "passed": 0,
+      "failed": 1,
+      "duplicates": 0,
+      "kept": 0
+    },
+    "schedule-02": {
+      "generated": 0,
+      "passed": 0,
+      "failed": 0,
+      "duplicates": 0,
+      "kept": 0
+    },
+    "schedule-03": {
+      "generated": 0,
+      "passed": 0,
+      "failed": 0,
+      "duplicates": 0,
+      "kept": 0
+    }
+  }
+}

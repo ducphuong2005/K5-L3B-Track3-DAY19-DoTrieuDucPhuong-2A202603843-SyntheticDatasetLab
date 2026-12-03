@@ -1,0 +1,34 @@
+{
+  "model": "weighted-slot-sampler",
+  "task_count": 3,
+  "planned_attempts": 12,
+  "generated": 12,
+  "passed": 6,
+  "failed": 6,
+  "duplicates": 2,
+  "kept": 4,
+  "rejected": 8,
+  "per_task": {
+    "schedule-01": {
+      "generated": 4,
+      "passed": 3,
+      "failed": 1,
+      "duplicates": 1,
+      "kept": 2
+    },
+    "schedule-02": {
+      "generated": 4,
+      "passed": 2,
+      "failed": 2,
+      "duplicates": 1,
+      "kept": 1
+    },
+    "schedule-03": {
+      "generated": 4,
+      "passed": 1,
+      "failed": 3,
+      "duplicates": 0,
+      "kept": 1
+    }
+  }
+}

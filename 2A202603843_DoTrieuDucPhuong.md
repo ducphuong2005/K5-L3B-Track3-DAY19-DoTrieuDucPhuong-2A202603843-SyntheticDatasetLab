@@ -73,5 +73,39 @@ printf '%s\n' '{"assignments":{"TOAN":"T3","TOAN":"T1","LY":"T2","ANH":"T3"}}' |
 python3 -m unittest -v
 ```
 
-Đã chạy 6 bài kiểm thử trong [test_schedule.py](test_schedule.py). Ba lời giải tham chiếu và một lịch hợp lệ khác đều được `PASS`. Các mẫu sai định dạng, sai mã môn, sai ca, trùng ca, trùng khóa và đảo thứ tự đều được `FAIL` đúng lý do. Giai đoạn sinh và lọc dataset bằng model chưa chạy.
+Ba lời giải tham chiếu và một lịch hợp lệ khác đều được `PASS`. Các mẫu sai định dạng, sai mã môn, sai ca, trùng ca, trùng khóa và đảo thứ tự đều được `FAIL` đúng lý do. Xem các ca chạy được trong [test_schedule.py](test_schedule.py).
+
+### Sinh, chấm và lọc dataset
+
+[generate_dataset.py](generate_dataset.py) lưu output gốc trước khi chấm. Verifier chấm trực tiếp chuỗi đã lưu. Nếu nhiều lượt tạo cùng một lịch cho cùng task, chỉ giữ lượt `PASS` đầu tiên. Mẫu trùng vẫn có trạng thái `PASS` và được ghi riêng lý do loại.
+
+**Lô chính** dùng baseline xác suất `weighted-slot-sampler`. Với mỗi môn, baseline lấy mẫu từ các ca được phép, đặt trọng số 3 cho ca còn trống và 1 cho ca đã dùng. Baseline dùng seed 19, không dùng lời giải tham chiếu và có thể sinh lịch trùng hoặc vi phạm thứ tự. Dataset này kiểm tra luồng sinh, chấm và lọc trên ba task giả lập. Nó không đo khả năng xếp lịch của LLM.
+
+| Task | Lượt sinh | PASS trước lọc | FAIL qua verifier | PASS bị loại vì trùng | Giữ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `schedule-01` | 4 | 3 | 1 | 1 | 2 |
+| `schedule-02` | 4 | 2 | 2 | 1 | 1 |
+| `schedule-03` | 4 | 1 | 3 | 0 | 1 |
+| **Tổng** | **12** | **6** | **6** | **2** | **4** |
+
+Xem [log mọi lượt](dataset/attempts.jsonl), [4 mẫu giữ](dataset/accepted.jsonl), [8 mẫu loại và lý do](dataset/rejected.jsonl) và [số liệu](dataset/summary.json). Tỉ lệ `PASS` trước lọc là 6/12 = 50%.
+
+**Lượt chạy thử Qwen** dùng Qwen2.5-Coder 3B Instruct bản GGUF Q4_K_M trên CPU bằng GPT4All 2.7.0 và temperature 0,7. Sau khi bỏ mã task khỏi prompt, đã lưu một lượt hoàn chỉnh trên `schedule-01`. Model trả JSON đúng định dạng nhưng xếp ANH vào T2, ngoài hai ca được phép T1 và T3, nên verifier trả `FAIL`. Lô Qwen dừng vì tốc độ sinh trên CPU. [Log và kết quả Qwen](dataset/qwen-pilot/summary.json) được giữ riêng và chưa có mẫu đạt.
+
+Chấm lại và tính số liệu từ log đã lưu. Lệnh này dùng Python 3.11 trở lên và chạy được khi máy không có trọng số model.
+
+```sh
+python3 generate_dataset.py score dataset
+python3 generate_dataset.py score dataset/qwen-pilot
+python3 generate_dataset.py sample --output dataset-new --attempts 4 --seed 19
+python3 -m unittest -v
+```
+
+Để chạy lô Qwen, cài `gpt4all==2.7.0`, đặt biến `QWEN_GGUF` thành đường dẫn tới file trọng số và chọn một thư mục đầu ra mới.
+
+```sh
+python3 generate_dataset.py run --gguf "$QWEN_GGUF" --output dataset-qwen-new --attempts 2 --threads 6
+```
+
+Số đếm của lượt Qwen có thể kiểm lại từ log đã lưu. Sinh lại bằng Qwen có thể cho output khác.
 
