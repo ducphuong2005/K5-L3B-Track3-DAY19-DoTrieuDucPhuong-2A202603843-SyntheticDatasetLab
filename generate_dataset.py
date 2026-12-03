@@ -111,6 +111,7 @@ def write_run(directory: Path, tasks: dict, attempts: int, config: dict, complet
 def score(directory: Path) -> dict:
     config = json.loads((directory / "run.json").read_text(encoding="utf-8"))
     tasks = config["tasks"]
+    attempts_per_task = config["attempts_per_task"]
     per_task = {task_id: Counter() for task_id in tasks}
     seen_attempts = set()
     seen_schedules = set()
@@ -120,7 +121,10 @@ def score(directory: Path) -> dict:
         for line in log:
             row = json.loads(line)
             task_id = row["task_id"]
-            attempt_id = (task_id, row["attempt"])
+            attempt = row["attempt"]
+            if type(attempt) is not int or not 1 <= attempt <= attempts_per_task:
+                raise ValueError(f"Lượt {attempt!r} của {task_id} nằm ngoài khoảng 1–{attempts_per_task}.")
+            attempt_id = (task_id, attempt)
             if attempt_id in seen_attempts:
                 raise ValueError(f"Lượt chạy bị lặp {attempt_id!r}.")
             seen_attempts.add(attempt_id)
@@ -153,7 +157,7 @@ def score(directory: Path) -> dict:
     summary = {
         "model": config["model"],
         "task_count": len(tasks),
-        "planned_attempts": len(tasks) * config["attempts_per_task"],
+        "planned_attempts": len(tasks) * attempts_per_task,
         **{field: sum(count[field] for count in per_task.values()) for field in fields},
         "rejected": len(rejected),
         "per_task": {task_id: {field: count[field] for field in fields} for task_id, count in per_task.items()},

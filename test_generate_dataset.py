@@ -8,6 +8,27 @@ from schedule import load_cases
 
 
 class DatasetTests(unittest.TestCase):
+    def test_replay_rejects_attempt_numbers_outside_the_run(self):
+        case = load_cases()["schedule-01"]
+        task_id = case["task"]["task_id"]
+        with TemporaryDirectory() as temp:
+            directory = Path(temp)
+            write_json(directory / "run.json", {
+                "model": "fixture",
+                "tasks": {task_id: case["task"]},
+                "attempts_per_task": 4,
+            })
+            for attempt in (0, 5, True):
+                with self.subTest(attempt=attempt):
+                    (directory / "attempts.jsonl").write_text(json_line({
+                        "task_id": task_id,
+                        "attempt": attempt,
+                        "raw_output": json.dumps(case["reference"]),
+                    }), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "ngoài khoảng 1–4"):
+                        score(directory)
+            self.assertFalse((directory / "summary.json").exists())
+
     def test_replay_keeps_unique_valid_schedules_and_records_reasons(self):
         case = load_cases()["schedule-01"]
         task_id = case["task"]["task_id"]

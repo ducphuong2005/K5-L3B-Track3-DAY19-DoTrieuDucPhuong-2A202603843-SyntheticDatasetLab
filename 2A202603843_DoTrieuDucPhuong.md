@@ -12,6 +12,8 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 - Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): https://github.com/ducphuong2005/K5-L3B-Track3-DAY19-DoTrieuDucPhuong-2A202603843-SyntheticDatasetLab.git
 - Task chọn: Xếp lịch học cá nhân với các môn và khung giờ giả lập.
 
+## DoTrieuDucPhuong-2A202603843
+
 ### Phần việc phụ trách
 
 Mình làm bài cá nhân. Mình phụ trách thiết kế đề xếp lịch, viết môi trường và verifier, thử ca biên, sinh và lọc dữ liệu, rồi viết [README bài làm](README.md).
