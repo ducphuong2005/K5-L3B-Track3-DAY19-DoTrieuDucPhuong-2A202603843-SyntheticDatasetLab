@@ -22,9 +22,45 @@ Thực hiện cá nhân cả hai phần. Phần 1 gồm thiết kế task, dựn
 
 Verifier yêu cầu JSON có một đối tượng `assignments` ánh xạ mỗi mã môn đến một ca. Code kiểm đủ môn, ca hợp lệ, không trùng ca và các cặp môn phải xếp trước–sau. Mọi lịch thỏa ràng buộc đều được chấp nhận.
 
-Ca thử dùng JSON ghi môn `TOAN` hai lần với hai giá trị khác nhau. Nếu trình đọc giữ giá trị cuối cùng, lịch còn lại trông hợp lệ. Verifier hiện trả `FAIL` với lý do khóa `TOAN` bị lặp. Ca thử khác gán mỗi môn một ca hợp lệ nhưng đảo thứ tự TOAN và TIN. Verifier cũng trả `FAIL` và chỉ rõ môn nào phải xếp trước.
+### Thử ca biên của verifier
 
-Sử dụng AI coding assistant để hỗ trợ soạn đặc tả, triển khai và kiểm tra.
+Các mẫu dưới đây được đưa trực tiếp vào lệnh `schedule.py verify`. Lịch hợp lệ là mẫu đối chứng.
+
+| Task | Mẫu thử | Mong đợi | Kết quả thực tế |
+| --- | --- | --- | --- |
+| `schedule-01` | TOAN ở T1, LY ở T2, ANH ở T3 | `PASS` | `PASS`, mã thoát 0 |
+| `schedule-01` | Khóa TOAN xuất hiện hai lần, đầu tiên là T3 rồi đến T1 | `FAIL` | `FAIL`, mã thoát 1. Khóa JSON bị lặp `TOAN`. |
+| `schedule-02` | TOAN ở T3, TIN ở T2, ANH ở T4, LY ở T5. Các ca đều hợp lệ và khác nhau. | `FAIL` | `FAIL`, mã thoát 1. Môn TOAN phải học trước môn TIN. |
+| `schedule-01` | Hai lịch hợp lệ được gửi nối tiếp trong cùng một output | `FAIL` | `FAIL`, mã thoát 1. Output phải là một đối tượng JSON hợp lệ. |
+
+#### Output nhìn có vẻ hợp lệ nhưng sai
+
+Mẫu gửi cho `schedule-02`
+
+```json
+{
+  "assignments": {
+    "TOAN": "T3",
+    "TIN": "T2",
+    "ANH": "T4",
+    "LY": "T5"
+  }
+}
+```
+
+JSON đúng định dạng, đủ bốn môn, mỗi ca đều được phép và không ca nào bị trùng. Đề yêu cầu TOAN trước TIN, nhưng mẫu xếp TOAN ở T3, sau TIN ở T2. Chạy kiểm tra bằng lệnh dưới đây.
+
+```sh
+printf '%s\n' '{"assignments":{"TOAN":"T3","TIN":"T2","ANH":"T4","LY":"T5"}}' | python3 schedule.py verify schedule-02
+```
+
+Kết quả thực tế
+
+```json
+{"status": "FAIL", "reason": "Môn TOAN phải học trước môn TIN."}
+```
+
+Với ca trùng khóa, mình chạy đối chứng bằng `json.loads` mặc định của Python. Bộ đọc giữ giá trị TOAN ở T1 và bỏ giá trị T3, nên lịch sau khi đọc giống mẫu hợp lệ. Verifier kiểm khóa lặp ngay lúc đọc JSON để chặn trường hợp này. Ba mẫu sai đều bị loại trong lần kiểm thử.
 
 ### Bằng chứng
 
@@ -33,6 +69,7 @@ Chạy các lệnh sau từ gốc repo bằng Python 3.
 ```sh
 python3 schedule.py prompt schedule-01
 printf '%s\n' '{"assignments":{"TOAN":"T1","LY":"T2","ANH":"T3"}}' | python3 schedule.py verify schedule-01
+printf '%s\n' '{"assignments":{"TOAN":"T3","TOAN":"T1","LY":"T2","ANH":"T3"}}' | python3 schedule.py verify schedule-01
 python3 -m unittest -v
 ```
 

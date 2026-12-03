@@ -55,18 +55,26 @@ class ScheduleTests(unittest.TestCase):
 
     def test_cli_emits_json_and_distinct_exit_codes(self):
         script = Path(__file__).with_name("schedule.py")
-        command = [sys.executable, str(script), "verify", "schedule-01"]
         samples = [
-            (json.dumps(self.cases["schedule-01"]["reference"]), 0, "PASS"),
-            ('{"assignments":{}}', 1, "FAIL"),
+            ("schedule-01", json.dumps(self.cases["schedule-01"]["reference"]), 0,
+             "PASS", "Lịch thỏa tất cả ràng buộc."),
+            ("schedule-01", '{"assignments":{"TOAN":"T3","TOAN":"T1","LY":"T2","ANH":"T3"}}', 1,
+             "FAIL", "Khóa JSON bị lặp 'TOAN'."),
+            ("schedule-02", '{"assignments":{"TOAN":"T3","TIN":"T2","ANH":"T4","LY":"T5"}}', 1,
+             "FAIL", "Môn TOAN phải học trước môn TIN."),
+            ("schedule-01", '{"assignments":{"TOAN":"T1","LY":"T2","ANH":"T3"}}\n'
+             '{"assignments":{"TOAN":"T2","LY":"T3","ANH":"T1"}}', 1,
+             "FAIL", "Output phải là một đối tượng JSON hợp lệ."),
         ]
-        for raw_output, expected_code, expected_status in samples:
-            with self.subTest(status=expected_status):
+        for task_id, raw_output, expected_code, expected_status, expected_reason in samples:
+            with self.subTest(task=task_id, output=raw_output):
+                command = [sys.executable, str(script), "verify", task_id]
                 result = subprocess.run(command, input=raw_output, capture_output=True, text=True)
                 self.assertEqual(result.returncode, expected_code, result.stderr)
-                payload = json.loads(result.stdout)
-                self.assertEqual(payload["status"], expected_status)
-                self.assertTrue(payload["reason"])
+                self.assertEqual(json.loads(result.stdout), {
+                    "status": expected_status,
+                    "reason": expected_reason,
+                })
 
 
 if __name__ == "__main__":
