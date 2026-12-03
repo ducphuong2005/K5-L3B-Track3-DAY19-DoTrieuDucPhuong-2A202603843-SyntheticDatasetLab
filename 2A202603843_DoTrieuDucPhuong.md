@@ -18,9 +18,23 @@ Thực hiện cá nhân cả hai phần. Phần 1 gồm thiết kế task, dựn
 
 ### Đóng góp cụ thể
 
-Đã chọn task, mô tả quy tắc chấm và chuẩn bị ba task mẫu có lời giải tham chiếu. Sử dụng AI coding assistant để hỗ trợ soạn đặc tả và kiểm tra ví dụ.
+Đã dựng environment xếp lịch một lượt và verifier trong [schedule.py](schedule.py). Bộ [schedule_tasks.json](schedule_tasks.json) có ba task từ ba đến năm môn, mỗi task có một lời giải tham chiếu. Prompt chỉ đưa đề và quy tắc cho model.
+
+Verifier yêu cầu JSON có một đối tượng `assignments` ánh xạ mỗi mã môn đến một ca. Code kiểm đủ môn, ca hợp lệ, không trùng ca và các cặp môn phải xếp trước–sau. Mọi lịch thỏa ràng buộc đều được chấp nhận.
+
+Ca thử dùng JSON ghi môn `TOAN` hai lần với hai giá trị khác nhau. Nếu trình đọc giữ giá trị cuối cùng, lịch còn lại trông hợp lệ. Verifier hiện trả `FAIL` với lý do khóa `TOAN` bị lặp. Ca thử khác gán mỗi môn một ca hợp lệ nhưng đảo thứ tự TOAN và TIN. Verifier cũng trả `FAIL` và chỉ rõ môn nào phải xếp trước.
+
+Sử dụng AI coding assistant để hỗ trợ soạn đặc tả, triển khai và kiểm tra.
 
 ### Bằng chứng
 
-Xem đặc tả và các lời giải tham chiếu bên dưới. Environment, verifier, ca thử verifier và phần sinh dataset đang chờ triển khai.
+Chạy các lệnh sau từ gốc repo bằng Python 3.
+
+```sh
+python3 schedule.py prompt schedule-01
+printf '%s\n' '{"assignments":{"TOAN":"T1","LY":"T2","ANH":"T3"}}' | python3 schedule.py verify schedule-01
+python3 -m unittest -v
+```
+
+Đã chạy 6 bài kiểm thử trong [test_schedule.py](test_schedule.py). Ba lời giải tham chiếu và một lịch hợp lệ khác đều được `PASS`. Các mẫu sai định dạng, sai mã môn, sai ca, trùng ca, trùng khóa và đảo thứ tự đều được `FAIL` đúng lý do. Giai đoạn sinh và lọc dataset bằng model chưa chạy.
 
